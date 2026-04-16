@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://dgkvntv61lhnn"]
 
 [ext_resource type="Script" uid="uid://g6xoy46hkcvy" path="res://main.gd" id="1_0llpg"]
+[ext_resource type="Script" uid="uid://cupq3imq7t27n" path="res://special_effects.gd" id="2_78rud"]
 [ext_resource type="Texture2D" uid="uid://85cambpac6op" path="res://BG.jpg" id="2_a1u8q"]
 
 [sub_resource type="FontFile" id="FontFile_a1u8q"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
 cache/0/variation_coordinates = {}
 cache/0/face_index = 0
 cache/0/embolden = 0.0
@@ -37,6 +41,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0llpg")
+
+[node name="Special_Effects" type="Node" parent="." unique_id=1186760135]
+script = ExtResource("2_78rud")
 
 [node name="Image" type="TextureRect" parent="." unique_id=879034731]
 z_index = 2
@@ -125,6 +132,10 @@ theme_override_font_sizes/font_size = 10
 text = "v0.0"
 clip_text = true
 text_overrun_behavior = 3
-metadata/_edit_group_ = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1072592598]
+
+[connection signal="anim_image_hide" from="." to="Special_Effects" method="anim_image_hide"]
+[connection signal="anim_image_show" from="." to="Special_Effects" method="anim_image_show"]
+[connection signal="anim_on_end" from="." to="Special_Effects" method="anim_on_end"]
+[connection signal="anim_on_start" from="." to="Special_Effects" method="anim_on_start"]

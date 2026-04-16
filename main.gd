@@ -1,19 +1,21 @@
 # REprint_converter     Dziq 2026
 
-
 extends Control
+
+signal anim_on_start
+signal anim_image_show
+signal anim_image_hide
+signal anim_on_end
 
 @onready var label   = $Label
 @onready var label2  = $Label2
-@onready var BG2     = $BG2
+@onready var BG      = $BG2
 @onready var image   = $Image
+@onready var special = $Special_Effects
 
-@onready var sound_finished  := AudioStreamPlayer.new()
 @onready var sound_convert   := AudioStreamPlayer.new()
+@onready var sound_finished  := AudioStreamPlayer.new()
 @onready var pixels          := AudioStreamPlayer.new()
-
-@onready var anim  : Tween
-@onready var anim2 : Tween
 
 var is_alpha   :  int
 var is_sticker :  int
@@ -21,7 +23,9 @@ var is_sticker :  int
 var version  := 1.0
 
 
-
+#var next_delay       : float
+#var everything_count : int
+#var drop_count       : int
 
 
 
@@ -34,7 +38,7 @@ func _ready():
 	label.text        = "DRAG AND DROP IMAGES HERE"
 	label2.text       = ""
 
-	BG2.modulate.a    = 0.0
+	BG.modulate.a     = 0.0
 	image.visible     = false
 
 	add_child(sound_finished)
@@ -63,55 +67,28 @@ func _on_files_dropped(files: PackedStringArray):
 	var drop_count       := files.size()
 	var next_delay       := .1    #delay between each file
 
-	label2.text       = ""
-
-	image.modulate.a  = 0.0
-	image.visible     = false
-
-	if anim: anim.kill()
-	anim = get_tree().create_tween().set_parallel()
-	anim.tween_property(label, "modulate:a", .0, .36)
-	anim.tween_property(BG2,   "modulate:a", .8, .60)
-	await get_tree().create_timer(.62).timeout
+	emit_signal("anim_on_start", image, label, label2, BG)
+	await special.finished
 
 	for file in files:
 		everything_count += 1
 		var ext   = file.get_extension().to_lower()
-		#basename  = file.get_file().get_basename()
 
 		if ext in ["png", "jpg", "jpeg", "bmp", "tga"]:
 			count += 1
-			label2.text      = "processing:  %s" % [basename]
-			image.texture    = ImageTexture.create_from_image(Image.load_from_file(file))
-			image.visible    = true
+			image.texture  = ImageTexture.create_from_image(Image.load_from_file(file))
+			image.visible  = true
+			basename       = file.get_file().get_basename()
 
-			if anim2: anim2.kill()
-			anim2 = get_tree().create_tween()
-			anim2.tween_property(image, "modulate:a", 1, next_delay).set_ease(Tween.EASE_IN)
-
-			sound_convert.pitch_scale = randf_range(.8, 1.4)
-			sound_convert.play()
-			await get_tree().create_timer(next_delay+.024).timeout
+			emit_signal("anim_image_show", image, label2, next_delay, basename, sound_convert)
+			await special.finished
 
 			convert_to_cfg(file)
 
-			if everything_count == drop_count:
-				next_delay  = 4
+			emit_signal("anim_image_hide", image, next_delay, everything_count, drop_count)
+			await special.finished
 
-			anim2 = get_tree().create_tween()
-			anim2.tween_property(image, "modulate:a", 0, next_delay).set_ease(Tween.EASE_OUT)
-
-			if everything_count != drop_count:
-				await get_tree().create_timer(next_delay+.024).timeout
-
-	label2.text = "%d/%d FILES CONVERTED" % [count, drop_count]
-	sound_finished.pitch_scale = randf_range(1.82, 2.06)
-	sound_finished.play()
-
-	anim  = get_tree().create_tween().set_parallel()
-	anim.tween_property(label, "modulate:a", 1, 1)
-	anim.tween_property(BG2,   "modulate:a", 0, 3.2)
-
+	emit_signal("anim_on_end", count, drop_count, label, label2, BG, sound_finished)
 
 
 
@@ -191,35 +168,3 @@ func convert_to_cfg(file: String) ->void:
 func start_music() ->void:
 	pixels.pitch_scale = randf_range(1.06, 1.20)
 	pixels.play()
-
-
-
-
-
-
-#func detect_features(img: Image, width: int, height: int) ->void:
-	#var pixel_color     :  Color
-	#var is_full_alpha   := 0
-	#var is_sticker_temp := 0
-	#var stop            := false
-#
-	#if ! img.detect_alpha() == 0:
-		#print ("alpha")
-#
-		#for y in range(height):
-			#for x in range(width):
-				#pixel_color  = img.get_pixel(x, y)
-				#if pixel_color.a > 0 && pixel_color.a < .9:
-					#is_alpha              = 1
-				#elif pixel_color.a == 0:
-					#is_full_alpha         = 1
-				#if pixel_color.a >= .9:
-					#is_sticker_temp       = 1
-				#if is_alpha && is_full_alpha && is_sticker_temp:
-					#stop = true ; break
-			#if stop:
-				#break
-				#print("BREAK")
-#
-			#if is_sticker_temp && (is_alpha || is_full_alpha):
-				#is_sticker = 1
