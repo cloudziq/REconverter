@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://dgkvntv61lhnn"]
+
+[ext_resource type="Script" uid="uid://g6xoy46hkcvy" path="res://main.gd" id="1_0llpg"]
+[ext_resource type="Texture2D" uid="uid://85cambpac6op" path="res://BG.jpg" id="2_a1u8q"]
+
+[sub_resource type="FontFile" id="FontFile_a1u8q"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/10/0/ascent = 0.0
+cache/0/10/0/descent = 0.0
+cache/0/10/0/underline_position = 0.0
+cache/0/10/0/underline_thickness = 0.0
+cache/0/10/0/scale = 1.0
+cache/0/11/0/ascent = 0.0
+cache/0/11/0/descent = 0.0
+cache/0/11/0/underline_position = 0.0
+cache/0/11/0/underline_thickness = 0.0
+cache/0/11/0/scale = 1.0
+
+[node name="Control" type="Control" unique_id=425674569]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0llpg")
+
+[node name="Image" type="TextureRect" parent="." unique_id=879034731]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 37.0
+offset_top = 25.0
+offset_right = -36.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_a1u8q")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BG2" type="TextureRect" parent="." unique_id=511693264]
+modulate = Color(0.73333335, 0.6392157, 0.29803923, 1)
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_a1u8q")
+
+[node name="BG" type="TextureRect" parent="." unique_id=124404391]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_a1u8q")
+
+[node name="Label" type="Label" parent="." unique_id=927419336]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.36078432)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8156863)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "DRAG IMAGES HERE"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=816044159]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 215.0
+offset_right = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.50793654, 0.73830163, 0.8075002, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 11
+text = "PROCESSING IMAGES"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="VersionNum" type="Label" parent="." unique_id=215917741]
+z_index = 1
+layout_mode = 1
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 47.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.35084867, 0.4359762, 0.477758, 1)
+theme_override_colors/font_outline_color = Color(0.083901085, 0.019301912, 0.1683358, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = SubResource("FontFile_a1u8q")
+theme_override_font_sizes/font_size = 10
+text = "v0.0"
+clip_text = true
+text_overrun_behavior = 3
+metadata/_edit_group_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1072592598]
