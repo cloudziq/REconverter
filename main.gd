@@ -12,6 +12,7 @@ signal anim_on_end
 @onready var BG      = $BG2
 @onready var image   = $Image
 @onready var special = $Special_Effects
+@onready var icon    = $drop_icon
 
 @onready var sound_convert   := AudioStreamPlayer.new()
 @onready var sound_finished  := AudioStreamPlayer.new()
@@ -35,7 +36,7 @@ func _ready():
 	get_window().files_dropped.connect(_on_files_dropped)
 
 	$VersionNum.text  = "v"+str(version)
-	label.text        = "DRAG AND DROP IMAGES HERE"
+	#label.text        = "DROP IMAGES HERE"
 	label2.text       = ""
 
 	BG.modulate.a     = 0.0
@@ -67,7 +68,7 @@ func _on_files_dropped(files: PackedStringArray):
 	var drop_count       := files.size()
 	var next_delay       := .1    #delay between each file
 
-	emit_signal("anim_on_start", image, label, label2, BG)
+	emit_signal("anim_on_start", image, icon, label, label2, BG)
 	await special.finished
 
 	for file in files:
@@ -77,7 +78,6 @@ func _on_files_dropped(files: PackedStringArray):
 		if ext in ["png", "jpg", "jpeg", "bmp", "tga"]:
 			count += 1
 			image.texture  = ImageTexture.create_from_image(Image.load_from_file(file))
-			image.visible  = true
 			basename       = file.get_file().get_basename()
 
 			emit_signal("anim_image_show", image, label2, next_delay, basename, sound_convert)
@@ -88,7 +88,7 @@ func _on_files_dropped(files: PackedStringArray):
 			emit_signal("anim_image_hide", image, next_delay, everything_count, drop_count)
 			await special.finished
 
-	emit_signal("anim_on_end", count, drop_count, label, label2, BG, sound_finished)
+	emit_signal("anim_on_end", count, drop_count, label, label2, BG, icon, sound_finished)
 
 
 
