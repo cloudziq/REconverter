@@ -24,10 +24,6 @@ var is_sticker :  int
 var version  := 1.0
 
 
-#var next_delay       : float
-#var everything_count : int
-#var drop_count       : int
-
 
 
 
@@ -36,7 +32,6 @@ func _ready():
 	get_window().files_dropped.connect(_on_files_dropped)
 
 	$VersionNum.text  = "v"+str(version)
-	#label.text        = "DROP IMAGES HERE"
 	label2.text       = ""
 
 	BG.modulate.a     = 0.0
@@ -97,7 +92,7 @@ func _on_files_dropped(files: PackedStringArray):
 
 
 func convert_to_cfg(file: String) ->void:
-	var pixel_color     : Color     #actual pixel
+	var pixel_color     : Color     #actual pixel data
 	var pixel_data      : String    #converted pixel to formated string
 	var chunk           : int       #counter
 	var big_chunk       : int       #counter
